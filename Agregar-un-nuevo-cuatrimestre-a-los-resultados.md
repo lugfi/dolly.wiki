@@ -8,8 +8,8 @@ Para esto se deben colocar los archivos `carreras.json` y `horarios.json` en el 
 Modificar los siguientes archivos:
 - `analitics/Analisis.py`: 
     + La variable `cuatrimestres` contiene la listas de los cuatrimestres para filtrar. Agregar el cuatri nuevo al final. (Aproximadamente linea 52)
-    + Al final del archivo se encuentra el llamado a la función `analizar_cuatri. Cambiar la ruta del archivo por la correspondiente al cuatrimestre que se quiere agregar.
+    + Al final del archivo se encuentra el llamado a la función `analizar_cuatri`. Cambiar la ruta del archivo por la correspondiente al cuatrimestre que se quiere agregar.
 - `resultados.html`:
-    + Hay una alerta que avisa a los visitantes 'Cursos ordenados según <Cuatrimestre>'. Cambiar el cuatrimestre por el que se quiere agregar. (Aproximadamente linea 112)
+    + Hay una alerta que avisa a los visitantes `'Cursos ordenados según <Cuatrimestre>'`. Cambiar el cuatrimestre por el que se quiere agregar. (Aproximadamente linea 112)
 
 
