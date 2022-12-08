@@ -13,3 +13,7 @@ Modificar los siguientes archivos:
     + Hay una alerta que avisa a los visitantes `'Cursos ordenados según <Cuatrimestre>'`. Cambiar el cuatrimestre por el que se quiere agregar. (Aproximadamente linea 112)
 
 
+8-12-2022: Actualizar cuatrimestre:
+docker exec -it contaniner-que-corre-el-cron analitics/analisis.sh
+
+Luego borrar el cache del navegador antes de entrar a dolly
