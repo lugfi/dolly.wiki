@@ -17,3 +17,41 @@ Modificar los siguientes archivos:
 docker exec -it contaniner-que-corre-el-cron analitics/analisis.sh
 
 Luego borrar el cache del navegador antes de entrar a dolly
+
+# DUMMIES - HOWTO
+
+1. Clonar repo
+```bash
+git clone git@github.com:lugfi/dolly.git
+```
+2. Descargar datos 
+```bash
+wget -qO - https://raw.githubusercontent.com/FdelMazo/FIUBA-Plan/master/src/data/horarios.js | sed '1 s/export const data = //' > horarios.json
+wget -qO - https://raw.githubusercontent.com/FdelMazo/FIUBA-Plan/master/src/data/carreras.js | node -e "const fs = require('fs'); fs.writeFileSync('carreras.json', JSON.stringify(eval(fs.readFileSync(0, 'utf-8').replace(/^export const carreras = |;/g, '')), null, 2));"
+```
+3. Generar horarios
+```bash
+python3 conversion_horarios.py
+```
+4. Cambiar nombre de archivo Horario_20232C.json Horario_2Q2023.json
+```bash
+file=$(ls -1 *.json 2>/dev/null | grep -E 'Horarios_[0-9]+C[0-9]+\.json' | head -n 1) && new_name=$(echo "$file" | sed -E 's/Horarios_([0-9]+)C([0-9]+)\.json/Horarios_\2Q\1.json/') && mv "$file" "$new_name" && mv "$new_name" data/
+```
+5. Agregar al archivo de analitics
+```bash
+cuatrimestre=$(echo "$new_name" | sed -E 's/Horarios_([0-9]+)Q([0-9]+)\.json/\1Q\2/')
+sed -i.bak "\|cuatrimestres = \[|s/\(.*\),\$/\1, '$cuatrimestre',/" analitics/Analisis.py
+```
+6. Cambiar la ruta del archivo por la correspondiente al cuatrimestre que se quiere agregar.
+```bash
+sed "s#Horarios_2Q2022\.json#$new_name#g" analitics/Analisis.py > temp_file && mv temp_file analitics/Analisis.py
+```
+7. Cambiar la alerta de la página principal
+```bash
+sed "s/\(según \).*ALGUNOS/según $cuatrimestre (ALGUNOS/g" resultados.html > temp_file && mv temp_file resultados.html
+```
+8. Correr analisis
+```bash
+
+cd analitics && python3 Analisis.py
+```
