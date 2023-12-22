@@ -55,3 +55,9 @@ sed "s/\(según \).*ALGUNOS/según $cuatrimestre (ALGUNOS/g" resultados.html > t
 mkdir -p analitics/cursos
 cd analitics && python3 Analisis.py
 ```
+9. Pushear nuevo Cuatrimestre a GIT
+```bash
+git add data/$new_name resultados.html
+git commit "feat(dollydb): nuevo cuatrimestre"
+git push origin master
+```
