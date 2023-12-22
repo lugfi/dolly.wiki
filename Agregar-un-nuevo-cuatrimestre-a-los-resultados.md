@@ -55,13 +55,30 @@ sed "s/\(según \).*ALGUNOS/según $cuatrimestre (ALGUNOS/g" resultados.html > t
 mkdir -p analitics/cursos
 cd analitics && python3 Analisis.py
 ```
-9. Pushear nuevo Cuatrimestre a GIT
+9. Agregar nuevo cuatrimestre al dropdown
+https://github.com/lugfi/dolly/blob/master/js/config.js#L23
+```js
+Config = {
+  //resultsURL: "http://dollyfiuba.com/gente.txt", //deprecated
+  submitURL: "test.php",
+  dataPath: "./data/",
+  cursosPath: "./analitics/cursos/",
+  equivalencyData: "equivalencias.json",
+  json_list: [  // File names: Horarios_REF.json
+    {name: "2º Cuat 2022", ref: "2Q2022", virtual: false},
+    {name: "1º Cuat 2022", ref: "1Q2022", virtual: false},
+  ...
+  ],
+  CSVDelim: ","
+}
+
+```
+10. Pushear nuevo Cuatrimestre a GIT
 ```bash
-git add data/$new_name resultados.html
+git add data/$new_name resultados.html js/config.js
 git commit "feat(dollydb): nuevo cuatrimestre"
 git push origin master
 ```
-
 # WITHIN DOLLY SERVER
 ```bash
 sudo su
