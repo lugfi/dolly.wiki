@@ -52,6 +52,6 @@ sed "s/\(según \).*ALGUNOS/según $cuatrimestre (ALGUNOS/g" resultados.html > t
 ```
 8. Correr analisis
 ```bash
-
+mkdir -p analitics/cursos
 cd analitics && python3 Analisis.py
 ```
