@@ -61,3 +61,11 @@ git add data/$new_name resultados.html
 git commit "feat(dollydb): nuevo cuatrimestre"
 git push origin master
 ```
+
+# WITHIN DOLLY SERVER
+```bash
+sudo su
+cd dolly #dolly git folder
+git pull
+```
+execute hasta paso 5 (lo demas se hace fuera de dolly server)
